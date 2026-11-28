@@ -1,0 +1,81 @@
+﻿id,fecha,cliente,producto,categoria,cantidad,precio_unitario,region,canal,vendedor
+4,2026-10-30,Cliente 5,Tablet,Computadores,5,283.00,Tunja,Tienda fisica,Maria Lopez
+9,2026-09-25,Cliente 10,Monitor,Accesorios,2,511.75,Tunja,Online,Maria Lopez
+14,2026-08-21,Cliente 15,Audifonos,Moviles,7,740.50,Tunja,Distribuidor,Maria Lopez
+19,2026-07-17,Cliente 20,Mouse,Perifericos,4,969.25,Tunja,Tienda fisica,Maria Lopez
+24,2026-06-12,Cliente 25,Laptop,Computadores,1,283.00,Tunja,Online,Maria Lopez
+29,2026-05-08,Cliente 30,Celular,Accesorios,6,511.75,Tunja,Distribuidor,Maria Lopez
+34,2026-04-03,Cliente 35,Teclado,Moviles,3,740.50,Tunja,Tienda fisica,Maria Lopez
+39,2026-02-27,Cliente 40,Impresora,Perifericos,8,969.25,Tunja,Online,Maria Lopez
+44,2026-01-23,Cliente 45,Tablet,Computadores,5,283.00,Tunja,Distribuidor,Maria Lopez
+49,2025-12-19,Cliente 50,Monitor,Accesorios,2,511.75,Tunja,Tienda fisica,Maria Lopez
+54,2026-11-14,Cliente 55,Audifonos,Moviles,7,740.50,Tunja,Online,Maria Lopez
+59,2026-10-10,Cliente 60,Mouse,Perifericos,4,969.25,Tunja,Distribuidor,Maria Lopez
+64,2026-09-05,Cliente 5,Laptop,Computadores,1,283.00,Tunja,Tienda fisica,Maria Lopez
+69,2026-08-01,Cliente 10,Celular,Accesorios,6,511.75,Tunja,Online,Maria Lopez
+74,2026-06-27,Cliente 15,Teclado,Moviles,3,740.50,Tunja,Distribuidor,Maria Lopez
+79,2026-05-23,Cliente 20,Impresora,Perifericos,8,969.25,Tunja,Tienda fisica,Maria Lopez
+84,2026-04-18,Cliente 25,Tablet,Computadores,5,283.00,Tunja,Online,Maria Lopez
+89,2026-03-14,Cliente 30,Monitor,Accesorios,2,511.75,Tunja,Distribuidor,Maria Lopez
+94,2026-02-07,Cliente 35,Audifonos,Moviles,7,740.50,Tunja,Tienda fisica,Maria Lopez
+99,2026-01-03,Cliente 40,Mouse,Perifericos,4,969.25,Tunja,Online,Maria Lopez
+104,2025-11-29,Cliente 45,Laptop,Computadores,1,283.00,Tunja,Distribuidor,Maria Lopez
+109,2026-10-25,Cliente 50,Celular,Accesorios,6,511.75,Tunja,Tienda fisica,Maria Lopez
+114,2026-09-20,Cliente 55,Teclado,Moviles,3,740.50,Tunja,Online,Maria Lopez
+119,2026-08-16,Cliente 60,Impresora,Perifericos,8,969.25,Tunja,Distribuidor,Maria Lopez
+124,2026-07-12,Cliente 5,Tablet,Computadores,5,283.00,Tunja,Tienda fisica,Maria Lopez
+129,2026-06-07,Cliente 10,Monitor,Accesorios,2,511.75,Tunja,Online,Maria Lopez
+134,2026-05-03,Cliente 15,Audifonos,Moviles,7,740.50,Tunja,Distribuidor,Maria Lopez
+139,2026-03-29,Cliente 20,Mouse,Perifericos,4,969.25,Tunja,Tienda fisica,Maria Lopez
+144,2026-02-22,Cliente 25,Laptop,Computadores,1,283.00,Tunja,Online,Maria Lopez
+149,2026-01-18,Cliente 30,Celular,Accesorios,6,511.75,Tunja,Distribuidor,Maria Lopez
+154,2025-12-14,Cliente 35,Teclado,Moviles,3,740.50,Tunja,Tienda fisica,Maria Lopez
+159,2026-11-09,Cliente 40,Impresora,Perifericos,8,969.25,Tunja,Online,Maria Lopez
+164,2026-10-05,Cliente 45,Tablet,Computadores,5,283.00,Tunja,Distribuidor,Maria Lopez
+169,2026-08-31,Cliente 50,Monitor,Accesorios,2,511.75,Tunja,Tienda fisica,Maria Lopez
+174,2026-07-27,Cliente 55,Audifonos,Moviles,7,740.50,Tunja,Online,Maria Lopez
+179,2026-06-22,Cliente 60,Mouse,Perifericos,4,969.25,Tunja,Distribuidor,Maria Lopez
+184,2026-05-18,Cliente 5,Laptop,Computadores,1,283.00,Tunja,Tienda fisica,Maria Lopez
+189,2026-04-13,Cliente 10,Celular,Accesorios,6,511.75,Tunja,Online,Maria Lopez
+194,2026-03-09,Cliente 15,Teclado,Moviles,3,740.50,Tunja,Distribuidor,Maria Lopez
+199,2026-02-02,Cliente 20,Impresora,Perifericos,8,969.25,Tunja,Tienda fisica,Maria Lopez
+204,2025-12-29,Cliente 25,Tablet,Computadores,5,283.00,Tunja,Online,Maria Lopez
+209,2026-11-24,Cliente 30,Monitor,Accesorios,2,511.75,Tunja,Distribuidor,Maria Lopez
+214,2026-10-20,Cliente 35,Audifonos,Moviles,7,740.50,Tunja,Tienda fisica,Maria Lopez
+219,2026-09-15,Cliente 40,Mouse,Perifericos,4,969.25,Tunja,Online,Maria Lopez
+224,2026-08-11,Cliente 45,Laptop,Computadores,1,283.00,Tunja,Distribuidor,Maria Lopez
+229,2026-07-07,Cliente 50,Celular,Accesorios,6,511.75,Tunja,Tienda fisica,Maria Lopez
+234,2026-06-02,Cliente 55,Teclado,Moviles,3,740.50,Tunja,Online,Maria Lopez
+239,2026-04-28,Cliente 60,Impresora,Perifericos,8,969.25,Tunja,Distribuidor,Maria Lopez
+244,2026-03-24,Cliente 5,Tablet,Computadores,5,283.00,Tunja,Tienda fisica,Maria Lopez
+249,2026-02-17,Cliente 10,Monitor,Accesorios,2,511.75,Tunja,Online,Maria Lopez
+254,2026-01-13,Cliente 15,Audifonos,Moviles,7,740.50,Tunja,Distribuidor,Maria Lopez
+259,2025-12-09,Cliente 20,Mouse,Perifericos,4,969.25,Tunja,Tienda fisica,Maria Lopez
+264,2026-11-04,Cliente 25,Laptop,Computadores,1,283.00,Tunja,Online,Maria Lopez
+269,2026-09-30,Cliente 30,Celular,Accesorios,6,511.75,Tunja,Distribuidor,Maria Lopez
+274,2026-08-26,Cliente 35,Teclado,Moviles,3,740.50,Tunja,Tienda fisica,Maria Lopez
+279,2026-07-22,Cliente 40,Impresora,Perifericos,8,969.25,Tunja,Online,Maria Lopez
+284,2026-06-17,Cliente 45,Tablet,Computadores,5,283.00,Tunja,Distribuidor,Maria Lopez
+289,2026-05-13,Cliente 50,Monitor,Accesorios,2,511.75,Tunja,Tienda fisica,Maria Lopez
+294,2026-04-08,Cliente 55,Audifonos,Moviles,7,740.50,Tunja,Online,Maria Lopez
+299,2026-03-04,Cliente 60,Mouse,Perifericos,4,969.25,Tunja,Distribuidor,Maria Lopez
+304,2026-01-28,Cliente 5,Laptop,Computadores,1,283.00,Tunja,Tienda fisica,Maria Lopez
+309,2025-12-24,Cliente 10,Celular,Accesorios,6,511.75,Tunja,Online,Maria Lopez
+314,2026-11-19,Cliente 15,Teclado,Moviles,3,740.50,Tunja,Distribuidor,Maria Lopez
+319,2026-10-15,Cliente 20,Impresora,Perifericos,8,969.25,Tunja,Tienda fisica,Maria Lopez
+324,2026-09-10,Cliente 25,Tablet,Computadores,5,283.00,Tunja,Online,Maria Lopez
+329,2026-08-06,Cliente 30,Monitor,Accesorios,2,511.75,Tunja,Distribuidor,Maria Lopez
+334,2026-07-02,Cliente 35,Audifonos,Moviles,7,740.50,Tunja,Tienda fisica,Maria Lopez
+339,2026-05-28,Cliente 40,Mouse,Perifericos,4,969.25,Tunja,Online,Maria Lopez
+344,2026-04-23,Cliente 45,Laptop,Computadores,1,283.00,Tunja,Distribuidor,Maria Lopez
+349,2026-03-19,Cliente 50,Celular,Accesorios,6,511.75,Tunja,Tienda fisica,Maria Lopez
+354,2026-02-12,Cliente 55,Teclado,Moviles,3,740.50,Tunja,Online,Maria Lopez
+359,2026-01-08,Cliente 60,Impresora,Perifericos,8,969.25,Tunja,Distribuidor,Maria Lopez
+364,2025-12-04,Cliente 5,Tablet,Computadores,5,283.00,Tunja,Tienda fisica,Maria Lopez
+369,2026-10-30,Cliente 10,Monitor,Accesorios,2,511.75,Tunja,Online,Maria Lopez
+374,2026-09-25,Cliente 15,Audifonos,Moviles,7,740.50,Tunja,Distribuidor,Maria Lopez
+379,2026-08-21,Cliente 20,Mouse,Perifericos,4,969.25,Tunja,Tienda fisica,Maria Lopez
+384,2026-07-17,Cliente 25,Laptop,Computadores,1,283.00,Tunja,Online,Maria Lopez
+389,2026-06-12,Cliente 30,Celular,Accesorios,6,511.75,Tunja,Distribuidor,Maria Lopez
+394,2026-05-08,Cliente 35,Teclado,Moviles,3,740.50,Tunja,Tienda fisica,Maria Lopez
+399,2026-04-03,Cliente 40,Impresora,Perifericos,8,969.25,Tunja,Online,Maria Lopez

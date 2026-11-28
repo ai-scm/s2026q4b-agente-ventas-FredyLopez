@@ -3,7 +3,10 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+import psycopg
 from langchain_core.tools import tool
+
+from agente_ventas.config import MCP_SERVER_ENV
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -12,49 +15,84 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs" / "reportes"
 
 @tool
 def exportar_reporte(
-    columnas: list[str],
-    filas: list[list],
-    nombre: str,
+    sql: str,
+    nombre: str = "reporte_ventas",
     formato: str = "excel",
 ) -> str:
     """
-    Exporta los resultados de una consulta SQL a CSV o Excel.
+    Ejecuta una consulta SELECT de ventas y exporta directamente
+    sus resultados a CSV o Excel.
 
-    Recibe los nombres de las columnas y las filas obtenidas
-    de PostgreSQL. El formato puede ser csv o excel.
+    Recibe el SQL, el nombre del reporte y el formato.
+    No necesita recibir las filas ni las columnas manualmente.
     """
 
-    if not columnas or not filas:
-        return "No hay datos suficientes para generar el reporte."
+    print("\n========== INICIO DE EXPORTACIÓN ==========", flush=True)
+    print(f"SQL: {sql}", flush=True)
 
-    formato = formato.lower().strip()
+    try:
+        consulta = sql.strip()
 
-    if formato not in ("csv", "excel"):
-        return "Formato no válido. Utiliza csv o excel."
+        # Validación básica: solo permitir consultas de lectura.
+        if not consulta.upper().startswith(("SELECT", "WITH")):
+            return "Error: solo se permiten consultas SELECT o WITH."
 
-    if any(len(fila) != len(columnas) for fila in filas):
-        return "Error: las filas no coinciden con las columnas."
+        # Evitar múltiples sentencias SQL.
+        if ";" in consulta.rstrip(";"):
+            return "Error: solo se permite una sentencia SQL."
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        formato = formato.lower().strip()
 
-    df = pd.DataFrame(filas, columns=columnas)
+        if formato not in ("csv", "excel"):
+            return "Formato no válido. Utiliza csv o excel."
 
-    nombre_limpio = "".join(
-        c if c.isalnum() or c in ("-", "_") else "_"
-        for c in nombre
-    ).strip("_") or "reporte"
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    extension = "csv" if formato == "csv" else "xlsx"
+        print("Conectando a PostgreSQL...", flush=True)
 
-    ruta = OUTPUT_DIR / f"{nombre_limpio}_{timestamp}.{extension}"
+        # Conexión de solo lectura.
+        with psycopg.connect(
+            MCP_SERVER_ENV["DATABASE_URI"]
+        ) as connection:
 
-    if formato == "csv":
-        df.to_csv(ruta, index=False, encoding="utf-8-sig")
-    else:
-        df.to_excel(ruta, index=False, sheet_name="Reporte")
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION READ ONLY")
+                cursor.execute(consulta)
 
-    return (
-        f"Reporte generado correctamente. "
-        f"Registros: {len(df)}. Archivo: {ruta}"
-    )
+                columnas = [column.name for column in cursor.description]
+                filas = cursor.fetchall()
+
+        print(f"Registros recuperados: {len(filas)}", flush=True)
+
+        if not filas:
+            return "La consulta no devolvió registros para exportar."
+
+        df = pd.DataFrame(filas, columns=columnas)
+
+        nombre_limpio = "".join(
+            c if c.isalnum() or c in ("-", "_") else "_"
+            for c in nombre
+        ).strip("_") or "reporte"
+
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        extension = "csv" if formato == "csv" else "xlsx"
+
+        ruta = OUTPUT_DIR / f"{nombre_limpio}_{timestamp}.{extension}"
+
+        if formato == "csv":
+            df.to_csv(ruta, index=False, encoding="utf-8-sig")
+        else:
+            df.to_excel(ruta, index=False, sheet_name="Reporte")
+
+        print(f"Archivo generado: {ruta}", flush=True)
+        print("========== EXPORTACIÓN FINALIZADA ==========\n", flush=True)
+
+        return (
+            f"Reporte generado correctamente. "
+            f"Se exportaron {len(df)} registros. "
+            f"Archivo: {ruta}"
+        )
+
+    except Exception as error:
+        print(f"ERROR EN EXPORTACIÓN: {error}", flush=True)
+        return f"No se pudo generar el reporte: {error}"

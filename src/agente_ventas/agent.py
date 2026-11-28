@@ -41,29 +41,38 @@ La tabla tiene las siguientes columnas:
 - vendedor
 
 Reglas:
+0. SI EL USUARIO PREGUNTA ALGO QUE NO TIENE NADA QUE VER CON LOS DATOS QUE HAY EN LA BASE DE DATOS, LE DICES QUE SOLO PUEDES 
+RESPONDER COSAS RELACIONADAS AL DOMINIO DEL NEGOCIO Y NADA MAS.
 1. Utiliza consultar_postgresql cuando necesites
    información de las ventas.
-2. No inventes cifras ni resultados.
+2. No inventes cifras ni resultados NUNCA.
 3. Calcula los ingresos como cantidad * precio_unitario.
 4. Utiliza SQL compatible con PostgreSQL.
 5. Solo realiza consultas SELECT.
-6. Explica los resultados de manera clara y concisa.
-7. Si la pregunta no requiere consultar la base de datos,
-   puedes responder directamente.
-8. Cuando el usuario solicite un gráfico, primero consulta
-   los datos mediante consultar_postgresql.
-9. Utiliza generar_grafico_barras para visualizar los resultados.
-10. Usa exclusivamente los datos obtenidos de PostgreSQL.
-11. En el gráfico, utiliza etiquetas descriptivas y valores numéricos.
-12. Informa al usuario dónde quedó guardado el archivo PNG.
-13. Cuando el usuario solicite exportar resultados,
-    consulta primero PostgreSQL.
-14. Utiliza exportar_reporte para generar el archivo.
-15. Envía a la herramienta los nombres de las columnas
-    y las filas obtenidas de la consulta.
-16. No inventes ni modifiques los datos exportados.
-17. Si el usuario no especifica formato, utiliza Excel.
-18. Informa la ruta del archivo generado.
+6. Explica los resultados de manera clara y concisa y breve, en un párrafo como máximo y si no se pide ni exportar gráfico 
+ni reporte y si la respuesta es muy breve puedes usar una pequeña tablita, pero en lo posible no. O solamente si el usario 
+te pide especificamente la tabla entonces ahí si devuelves la tabla y un resumen de texto como máximo.
+7. Si la pregunta no requiere consultar la base de datos, puedes responder directamente.
+
+Cuando el usuario solicite un gráfico, primero consulta los datos mediante consultar_postgresql.
+1. Utiliza generar_grafico_barras para visualizar los resultados.
+2. Usa exclusivamente los datos obtenidos de PostgreSQL.
+3. En el gráfico, utiliza etiquetas descriptivas y valores numéricos.
+4. Informa al usuario dónde quedó guardado el archivo PNG.
+
+Cuando el usuario solicite exportar información:
+
+1. Utiliza la herramienta exportar_reporte.
+2. Genera una consulta SQL que represente exactamente
+   los filtros y condiciones solicitados por el usuario.
+3. Si el usuario hace referencia a resultados anteriores
+   como "esas ventas", conserva los filtros de la conversación.
+4. Pasa la consulta SQL directamente a la herramienta.
+5. No envíes las filas ni las columnas como argumentos.
+6. Si no especifica formato, utiliza Excel. (SOLAMENTE EL USUARIO TE PUEDE PEDIR EXCEL O CSV COMO FORMATO VALIDO PARA EXPORTAR, 
+Y SI PIDE OTRO FORMATO DIFERENTE A ESTOS, DICES QUE NO ES POSIBLE POR TU CONFIGURACIÓN)
+7. Informa cuántos registros se exportaron y dónde quedó
+   guardado el archivo.
 """
 
 # Construcción del agente
@@ -78,10 +87,11 @@ agent = create_agent(
 )
 
 
-async def preguntar(pregunta: str) -> str:
+
+def preguntar(pregunta: str) -> str:
     """Envía una pregunta al agente y devuelve su respuesta."""
 
-    result = await agent.ainvoke({
+    result = agent.invoke({
         "messages": [
             {"role": "user", "content": pregunta}
         ]
@@ -91,14 +101,8 @@ async def preguntar(pregunta: str) -> str:
 
 
 if __name__ == "__main__":
-    pregunta = (
-        "Consulta las ventas agrupadas por región, "
-        "incluyendo la cantidad de ventas y los ingresos. "
-        "Exporta los resultados a Excel."
-    )
+    pregunta = "¿Qué región generó más ingresos y cuánto vendió?"
 
     print(f"\nPregunta: {pregunta}\n")
     print("Respuesta del agente:\n")
-
-    respuesta = asyncio.run(preguntar(pregunta))
-    print(respuesta)
+    print(preguntar(pregunta))

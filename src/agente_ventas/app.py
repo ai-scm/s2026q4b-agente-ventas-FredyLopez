@@ -1,5 +1,4 @@
 
-import asyncio
 from pathlib import Path
 
 import streamlit as st
@@ -91,9 +90,7 @@ if prompt:
     with st.chat_message("assistant"):
         with st.spinner("Analizando las ventas..."):
             try:
-                result = asyncio.run(
-                    agent.ainvoke({"messages": messages})
-                )
+                result = agent.invoke({"messages": messages})
 
                 st.session_state.agent_messages = result["messages"]
 
