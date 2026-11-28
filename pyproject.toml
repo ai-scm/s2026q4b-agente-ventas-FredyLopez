@@ -1,0 +1,30 @@
+
+[project]
+name = "s2026q4b-agente-ventas-fredylopez"
+version = "0.1.0"
+description = "Agente de análisis de ventas con Agentic AI y MCP"
+readme = "README.md"
+authors = [
+    { name = "Fredy López", email = "fredy.lopez@blend360.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.39.0",
+    "langchain>=1.5.2",
+    "langchain-aws>=1.10.0",
+    "langgraph>=1.2.24",
+    "matplotlib>=3.11.2",
+    "mcp>=1.25,<2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.67.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "agente_ventas"
+module-root = "src"
